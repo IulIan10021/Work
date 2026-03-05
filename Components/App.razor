@@ -1,0 +1,38 @@
+﻿@using Microsoft.AspNetCore.Components.Web
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <link href="css/notifications.css" rel="stylesheet">
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <base href="/"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]"/>
+    <link rel="stylesheet" href="@Assets["app.css"]"/>
+    <link rel="stylesheet" href="@Assets["BlazorApp1.styles.css"]"/>
+
+    <!-- FullCalendar (o singură versiune) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css"/>
+
+    <style>
+        .wp-selected {
+            background: rgba(25,135,84,0.20) !important;
+            border: 2px solid rgba(25,135,84,0.55) !important;
+            border-radius: 10px;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="logo.png"/>
+    <HeadOutlet/>
+</head>
+
+<body>
+<Routes @rendermode="InteractiveServer" />
+<AntiforgeryToken />
+
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+<script src="@Assets["workplanCalendar.js"]"></script>
+<script src="_framework/blazor.web.js"></script>
+</body>
+</html>

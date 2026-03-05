@@ -1,0 +1,201 @@
+@page "/worker"
+@rendermode InteractiveServer
+@using BlazorApp1.Models
+@using Microsoft.EntityFrameworkCore
+@inject BlazorApp1.Data.AppDbContext Db
+@inject BlazorApp1.Data.WorkService WorkService
+
+<h3>Lucrător</h3>
+
+<div style="max-width:320px; margin-top:20px;">
+    <input class="form-control mb-2" placeholder="Nume" @bind="lastName" />
+    <input class="form-control mb-2" placeholder="Prenume " @bind="firstName" />
+    <input class="form-control mb-2" placeholder="IDNP" @bind="idnp" />
+    <button class="btn btn-success w-100 mb-2" @onclick="StartWork">Start lucru</button>
+    <button class="btn btn-danger w-100" @onclick="StopWork">Închide ziua</button>
+
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+        <div class="alert @messageCss mt-3">@message</div>
+    }
+</div>
+
+<hr />
+
+<p><strong>Ore lucrate azi:</strong> @hoursToday</p>
+
+@if (isRunning)
+{
+    <p><strong>⏱️ Cronometru:</strong> @elapsedText</p>
+}
+
+@code {
+    private string firstName = "";
+    private string lastName = "";
+    private string idnp = "";
+
+    private string message = "";
+    private string messageCss = "alert-info";
+    private decimal hoursToday = 0;
+
+    // cronometru
+    private bool isRunning = false;
+    private string elapsedText = "00:00:00";
+    private DateTimeOffset? runningStartUtc = null;
+    private PeriodicTimer? timer;
+    private CancellationTokenSource? timerCts;
+
+    private void ShowMsg(string text, string css)
+    {
+        message = text;
+        messageCss = css;
+    }
+
+    private async Task StartWork()
+    {
+        
+        ShowMsg("", "alert-info");
+
+        var idnpTrim = (idnp ?? "").Trim();
+        if (string.IsNullOrWhiteSpace(idnpTrim))
+        {
+            
+            ShowMsg("Introdu IDNP.", "alert-danger");
+            return;
+        }
+
+        
+        var res = await WorkService.StartAsync(idnpTrim);
+
+        // pentru UI (ore + timer)
+        var worker = await Db.Workers.FirstOrDefaultAsync(w => w.Idnp == idnpTrim);
+        if (worker != null)
+        {
+            await RefreshToday(worker.Id);
+            await SyncOpenSession(worker.Id);
+        }
+
+        ShowMsg(res.msg, res.ok ? "alert-success" : "alert-danger");
+    }
+
+    private async Task StopWork()
+    {
+        ShowMsg("", "alert-info");
+
+        var idnpTrim = (idnp ?? "").Trim();
+        if (string.IsNullOrWhiteSpace(idnpTrim))
+        {
+            ShowMsg("Introdu IDNP.", "alert-danger");
+            return;
+        }
+
+        // ✅ aici se calculează ore + bani în WorkService.StopAsync
+        var res = await WorkService.StopAsync(idnpTrim);
+
+        // refresh UI
+        var worker = await Db.Workers.FirstOrDefaultAsync(w => w.Idnp == idnpTrim);
+        if (worker != null)
+        {
+            await RefreshToday(worker.Id);
+            await SyncOpenSession(worker.Id);
+        }
+        else
+        {
+            StopTimerAndClear();
+        }
+
+        ShowMsg(res.msg, res.ok ? "alert-success" : "alert-danger");
+    }
+
+    private async Task RefreshToday(int workerId)
+    {
+        // “azi” în ora locală -> convertim la UTC pentru comparație cu DB
+        var nowLocal = DateTimeOffset.Now;
+        var startLocal = new DateTimeOffset(nowLocal.Date, nowLocal.Offset);
+        var endLocal = startLocal.AddDays(1);
+
+        var startUtc = startLocal.ToUniversalTime();
+        var endUtc = endLocal.ToUniversalTime();
+        var nowUtc = DateTimeOffset.UtcNow;
+
+        var sessions = await Db.WorkSessions
+            .Where(s => s.WorkerId == workerId && s.StartedAt >= startUtc && s.StartedAt < endUtc)
+            .ToListAsync();
+
+        decimal totalHours = 0;
+        foreach (var s in sessions)
+        {
+            var end = s.EndedAt ?? nowUtc;
+
+            
+            var hours = (decimal)(end - s.StartedAt).TotalMinutes / 60m; 
+            
+
+            if (hours > 0) totalHours += hours;
+        }
+
+        hoursToday = Math.Round(totalHours, 2);
+    }
+
+    private async Task SyncOpenSession(int workerId)
+    {
+        var open = await Db.WorkSessions
+            .Where(s => s.WorkerId == workerId && s.EndedAt == null)
+            .OrderByDescending(s => s.StartedAt)
+            .FirstOrDefaultAsync();
+
+        if (open != null)
+        {
+            runningStartUtc = open.StartedAt;
+            StartTimer();
+        }
+        else
+        {
+            StopTimerAndClear();
+        }
+    }
+
+    private void StartTimer()
+    {
+        if (runningStartUtc is null) return;
+
+        CancelTimerOnly();
+        isRunning = true;
+
+        timerCts = new CancellationTokenSource();
+        timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                while (await timer.WaitForNextTickAsync(timerCts.Token))
+                {
+                    if (runningStartUtc is null) continue;
+
+                    var diff = DateTimeOffset.UtcNow - runningStartUtc.Value;
+                    if (diff.TotalSeconds < 0) diff = TimeSpan.Zero;
+
+                    elapsedText = diff.ToString(@"hh\:mm\:ss");
+                    await InvokeAsync(StateHasChanged);
+                }
+            }
+            catch { }
+        });
+    }
+
+    private void CancelTimerOnly()
+    {
+        timerCts?.Cancel();
+        timerCts = null;
+        timer = null;
+    }
+
+    private void StopTimerAndClear()
+    {
+        isRunning = false;
+        CancelTimerOnly();
+        elapsedText = "00:00:00";
+        runningStartUtc = null;
+    }
+}

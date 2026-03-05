@@ -1,0 +1,705 @@
+@page "/admin"
+@using BlazorApp1.Models
+@using Microsoft.EntityFrameworkCore
+@using BlazorApp1.Components
+@implements IDisposable
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+@inject Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage.ProtectedSessionStorage Session
+@inject IDbContextFactory<BlazorApp1.Data.AppDbContext> DbFactory
+
+<h3>Admin Dashboard</h3>
+
+@if (!checkedAuth)
+{
+    <p>Se verifică accesul...</p>
+}
+else if (!isAdmin)
+{
+    <p>Redirecționare către login...</p>
+}
+else
+{
+    <button class="btn btn-secondary mb-3" @onclick="Logout">Logout</button>
+
+    @if (!string.IsNullOrWhiteSpace(pinMsg))
+    {
+        <div class="alert @pinMsgCss mt-2">@pinMsg</div>
+    }
+    <NotificationBell />
+    
+    
+    <h4>Adaugă lucrător</h4>
+    <div style="max-width:420px;">
+        <input class="form-control mb-2" placeholder="Prenume" @bind="newFirstName" />
+        <input class="form-control mb-2" placeholder="Nume" @bind="newLastName" />
+        <input class="form-control mb-2" placeholder="IDNP" @bind="newIdnp" />
+        <input class="form-control mb-2" placeholder="Tarif/oră (ex: 50 sau 50.5)" @bind="newHourlyRate" />
+        <input class="form-control mb-2" placeholder="PIN (4 cifre)" @bind="newPin" />
+
+        <button class="btn btn-primary w-100" @onclick="AddWorker">Adaugă</button>
+
+        @if (!string.IsNullOrWhiteSpace(msg))
+        {
+            <div class="alert @msgCss mt-3">@msg</div>
+        }
+    </div>
+    
+    <hr />
+
+    <h4>Lucrători (@(workers?.Count ?? 0))</h4>
+
+    @if (workers is null)
+    {
+        <p>Se încarcă...</p>
+    }
+    else if (workers.Count == 0)
+    {
+        <p>Nu există lucrători.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Prenume</th>
+                    <th>Nume</th>
+                    <th>IDNP</th>
+                    <th>Tarif/oră</th>
+                    <th>Ore total</th>
+                    <th>Lei total</th>
+                    <th>Active</th>
+                    <th>PIN</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var w in workers)
+                {
+                    <tr>
+                        <td>@w.Id</td>
+                        <td>@w.FirstName</td>
+                        <td>@w.LastName</td>
+                        <td>@w.Idnp</td>
+
+                        <td style="max-width:140px;">
+                            <input class="form-control"
+                                   type="number" step="0.01"
+                                   value="@w.HourlyRate"
+                                   @onchange="(e) => UpdateRate(w.Id, e.Value?.ToString())" />
+                        </td>
+
+                        <td>@GetTotalHours(w.Id)</td>
+                        <td>@GetTotalMoney(w.Id)</td>
+
+                        <td>
+                            <input type="checkbox" checked="@w.IsActive" @onchange="() => ToggleActive(w.Id)" />
+                        </td>
+
+                        <td style="max-width:220px;">
+                            <input class="form-control form-control-sm"
+                                   placeholder="PIN (4 cifre)"
+                                   value="@GetPin(w.Id)"
+                                   @oninput="@( (ChangeEventArgs e) => SetPin(w.Id, e.Value?.ToString() ?? "") )" />
+
+                            <button class="btn btn-primary btn-sm mt-1"
+                                    @onclick="() => SetPinForWorker(w.Id)">
+                                Set PIN
+                            </button>
+                        </td>
+
+                        <td>
+                            <button class="btn btn-danger btn-sm" @onclick="() => DeleteWorker(w.Id)">
+                                Șterge
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <hr />
+
+    <h4>Planificare (Calendar)</h4>
+
+    <div class="row g-2 align-items-end" style="max-width:900px;">
+        <div class="col-6">
+            <label class="form-label">Lucrător</label>
+            <select class="form-select" value="@planWorkerId" @onchange="OnPlanWorkerChanged">
+                <option value="0">-- alege lucrător --</option>
+                @foreach (var w in workers ?? new())
+                {
+                    <option value="@w.Id">@w.LastName @w.FirstName (ID: @w.Id)</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-3">
+            <label class="form-label">Luna</label>
+            <input class="form-control" type="month"
+                   value="@planMonth"
+                   @onchange="OnPlanMonthChanged" />
+        </div>
+
+        <div class="col-3">
+            <button class="btn btn-success w-100"
+                    @onclick="SavePlan"
+                    disabled="@(planWorkerId == 0)">
+                Salvează planul
+            </button>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(planMsg))
+    {
+        <div class="alert @planMsgCss mt-2">@planMsg</div>
+    }
+
+    <div class="mt-3" id="workplanCalendarHost" style="max-width:900px;"></div>
+
+    <hr />
+
+    <h4>Monitor lucrători (LIVE)</h4>
+
+    @if (monitor is null)
+    {
+        <p>Se încarcă monitorul...</p>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Lucrător</th>
+                    <th>Status</th>
+                    <th>Start</th>
+                    <th>Cronometru</th>
+                    <th>Total bani</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in monitor)
+                {
+                    <tr>
+                        <td>@m.Name</td>
+                        <td>
+                            @if (m.IsActiveNow)
+                            {
+                                <span class="text-success">🟢 Activ</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger">🔴 Oprit</span>
+                            }
+                        </td>
+                        <td>@m.StartText</td>
+                        <td>
+                            @if (m.IsActiveNow)
+                            {
+                                <b>@m.Elapsed</b>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+                        <td><b>@m.TotalMoney.ToString("0.00") lei</b></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    private bool checkedAuth = false;
+    private bool isAdmin = false;
+
+    private DotNetObjectReference<AdminDashboard>? _objRef;
+    private bool _calendarDirty = false;
+
+    private List<Worker>? workers;
+
+    private string newFirstName = "";
+    private string newLastName = "";
+    private string newIdnp = "";
+    private string newHourlyRate = "";
+    private string newPin = "";
+
+    private string msg = "";
+    private string msgCss = "alert-info";
+
+    private Dictionary<int, decimal> totalHoursByWorker = new();
+    private Dictionary<int, decimal> totalMoneyByWorker = new();
+
+    // PIN
+    private Dictionary<int, string> pinInputs = new();
+    private string pinMsg = "";
+    private string pinMsgCss = "alert-info";
+
+    // Monitor
+    private List<MonitorRow>? monitor;
+    private PeriodicTimer? monitorTimer;
+    private CancellationTokenSource? monitorCts;
+
+    private class MonitorRow
+    {
+        public string Name { get; set; } = "";
+        public bool IsActiveNow { get; set; }
+        public string StartText { get; set; } = "-";
+        public string Elapsed { get; set; } = "-";
+        public decimal TotalMoney { get; set; }
+    }
+
+    // ===== HASH PIN =====
+    private string HashPin(string pin)
+    {
+        return BCrypt.Net.BCrypt.HashPassword(pin);
+    }
+
+    // ===================== PLANIFICARE =====================
+    private int planWorkerId = 0;
+    private string planMonth = DateTime.Now.ToString("yyyy-MM");
+    private HashSet<string> plannedDays = new(); // yyyy-MM-dd
+
+    private string planMsg = "";
+    private string planMsgCss = "alert-info";
+
+    [JSInvokable]
+    public Task OnTogglePlanDay(string dateStr)
+    {
+        if (plannedDays.Contains(dateStr)) plannedDays.Remove(dateStr);
+        else plannedDays.Add(dateStr);
+
+        planMsg = $"Selectate: {plannedDays.Count} zile";
+        planMsgCss = "alert-info";
+
+        InvokeAsync(StateHasChanged);
+        return Task.CompletedTask;
+    }
+
+    private async Task OnPlanWorkerChanged(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var id))
+            planWorkerId = id;
+        else
+            planWorkerId = 0;
+
+        await OnPlanSelectionChanged();
+    }
+
+    private async Task OnPlanMonthChanged(ChangeEventArgs e)
+    {
+        planMonth = e.Value?.ToString() ?? DateTime.Now.ToString("yyyy-MM");
+        await OnPlanSelectionChanged();
+    }
+
+    private async Task OnPlanSelectionChanged()
+    {
+        planMsg = "";
+
+        if (planWorkerId == 0)
+        {
+            plannedDays.Clear();
+            _calendarDirty = true;
+            StateHasChanged();
+            return;
+        }
+
+        await LoadPlanFromDb();
+
+        _calendarDirty = true;
+        StateHasChanged();
+    }
+
+    private async Task LoadPlanFromDb()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        var year = int.Parse(planMonth[..4]);
+        var mon = int.Parse(planMonth.Substring(5, 2));
+        var start = new DateOnly(year, mon, 1);
+        var end = start.AddMonths(1);
+
+        plannedDays = (await db.WorkPlanDays
+                .Where(x => x.WorkerId == planWorkerId && x.Date >= start && x.Date < end)
+                .Select(x => x.Date.ToString("yyyy-MM-dd"))
+                .ToListAsync())
+            .ToHashSet();
+    }
+
+    private async Task SavePlan()
+    {
+        planMsg = "";
+
+        if (planWorkerId == 0)
+        {
+            planMsg = "Alege un lucrător.";
+            planMsgCss = "alert-danger";
+            return;
+        }
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        var year = int.Parse(planMonth[..4]);
+        var mon = int.Parse(planMonth.Substring(5, 2));
+        var start = new DateOnly(year, mon, 1);
+        var end = start.AddMonths(1);
+
+        var existing = await db.WorkPlanDays
+            .Where(x => x.WorkerId == planWorkerId && x.Date >= start && x.Date < end)
+            .ToListAsync();
+
+        db.WorkPlanDays.RemoveRange(existing);
+
+        foreach (var d in plannedDays)
+        {
+            var date = DateOnly.Parse(d);
+            if (date < start || date >= end) continue;
+
+            db.WorkPlanDays.Add(new WorkPlanDay
+            {
+                WorkerId = planWorkerId,
+                Date = date,
+                PlannedHours = 8m
+            });
+        }
+
+        await db.SaveChangesAsync();
+
+        planMsg = "✅ Planul a fost salvat.";
+        planMsgCss = "alert-success";
+    }
+
+    // ===================== AUTH + INIT =====================
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _objRef = DotNetObjectReference.Create(this);
+
+            var ok = await Session.GetAsync<bool>("is_admin");
+            isAdmin = ok.Success && ok.Value;
+            checkedAuth = true;
+
+            if (!isAdmin)
+            {
+                Nav.NavigateTo("/admin-login", true);
+                return;
+            }
+
+            await LoadData();
+            await LoadMonitor();
+            StartMonitorTimer();
+
+            // calendar inițial (fără worker -> gol)
+            _calendarDirty = true;
+            StateHasChanged();
+            return;
+        }
+
+        // re-render calendar când e nevoie
+        if (_calendarDirty && _objRef != null)
+        {
+            _calendarDirty = false;
+
+            // dacă nu e worker selectat, tot construim calendarul, dar fără highlight
+            var days = planWorkerId == 0 ? new List<string>() : plannedDays.ToList();
+
+            await JS.InvokeVoidAsync("workplanCalendar.init",
+                "workplanCalendarHost",
+                $"{planMonth}-01",
+                days,
+                _objRef);
+        }
+    }
+
+    // ===================== DATA =====================
+    private async Task LoadData()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        workers = await db.Workers.OrderBy(w => w.Id).ToListAsync();
+
+        totalHoursByWorker = await db.WorkSessions
+            .Where(s => s.EndedAt != null && s.TotalHours != null)
+            .GroupBy(s => s.WorkerId)
+            .Select(g => new { WorkerId = g.Key, Hours = g.Sum(x => x.TotalHours ?? 0m) })
+            .ToDictionaryAsync(x => x.WorkerId, x => Math.Round(x.Hours, 2));
+
+        totalMoneyByWorker = await db.WorkSessions
+            .Where(s => s.EndedAt != null)
+            .GroupBy(s => s.WorkerId)
+            .Select(g => new { WorkerId = g.Key, Money = g.Sum(x => x.MoneyEarned) })
+            .ToDictionaryAsync(x => x.WorkerId, x => Math.Round(x.Money, 2));
+    }
+
+    private string GetTotalHours(int workerId)
+        => totalHoursByWorker.TryGetValue(workerId, out var v) ? v.ToString("0.00") : "0.00";
+
+    private string GetTotalMoney(int workerId)
+        => totalMoneyByWorker.TryGetValue(workerId, out var v) ? v.ToString("0.00") : "0.00";
+
+    // ===================== WORKERS CRUD =====================
+    private async Task AddWorker()
+    {
+        msg = "";
+
+        var fn = (newFirstName ?? "").Trim();
+        var ln = (newLastName ?? "").Trim();
+        var id = (newIdnp ?? "").Trim();
+        var pin = (newPin ?? "").Trim();
+
+        if (pin.Length != 4 || !pin.All(char.IsDigit))
+        {
+            ShowMsg("PIN invalid. Trebuie exact 4 cifre.", "alert-danger");
+            return;
+        }
+
+        if (fn.Length == 0 || ln.Length == 0 || id.Length == 0)
+        {
+            ShowMsg("Completează prenume, nume și IDNP.", "alert-danger");
+            return;
+        }
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        bool exists = await db.Workers.AnyAsync(w => w.Idnp == id);
+        if (exists)
+        {
+            ShowMsg("Există deja un lucrător cu acest IDNP.", "alert-danger");
+            return;
+        }
+
+        decimal rate = 0;
+        if (!string.IsNullOrWhiteSpace(newHourlyRate))
+        {
+            var txt = newHourlyRate.Replace(',', '.');
+            if (!decimal.TryParse(txt, System.Globalization.NumberStyles.Any,
+                    System.Globalization.CultureInfo.InvariantCulture, out rate))
+            {
+                ShowMsg("Tarif/oră invalid. Exemplu: 50 sau 50.5", "alert-danger");
+                return;
+            }
+        }
+
+        db.Workers.Add(new Worker
+        {
+            FirstName = fn,
+            LastName = ln,
+            Idnp = id,
+            HourlyRate = rate,
+            IsActive = true,
+            PinHash = HashPin(pin)
+        });
+
+        await db.SaveChangesAsync();
+
+        newPin = "";
+        newFirstName = "";
+        newLastName = "";
+        newIdnp = "";
+        newHourlyRate = "";
+
+        await LoadData();
+        await LoadMonitor();
+
+        ShowMsg("✅ Lucrător adăugat.", "alert-success");
+    }
+
+    private async Task UpdateRate(int workerId, string? value)
+    {
+        var txt = (value ?? "").Trim().Replace(',', '.');
+        if (!decimal.TryParse(txt, System.Globalization.NumberStyles.Any,
+                System.Globalization.CultureInfo.InvariantCulture, out var rate))
+        {
+            ShowMsg("Tarif invalid. Exemplu: 50 sau 50.5", "alert-danger");
+            await LoadData();
+            await LoadMonitor();
+            StateHasChanged();
+            return;
+        }
+
+        if (rate < 0) rate = 0;
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var worker = await db.Workers.FirstOrDefaultAsync(w => w.Id == workerId);
+        if (worker is null) return;
+
+        worker.HourlyRate = rate;
+        await db.SaveChangesAsync();
+
+        await LoadData();
+        await LoadMonitor();
+
+        ShowMsg("✅ Tarif salvat.", "alert-success");
+        StateHasChanged();
+    }
+
+    private async Task ToggleActive(int workerId)
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var worker = await db.Workers.FirstOrDefaultAsync(x => x.Id == workerId);
+        if (worker is null) return;
+
+        worker.IsActive = !worker.IsActive;
+        await db.SaveChangesAsync();
+
+        await LoadData();
+        await LoadMonitor();
+        StateHasChanged();
+    }
+
+    private async Task DeleteWorker(int workerId)
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var worker = await db.Workers.FirstOrDefaultAsync(w => w.Id == workerId);
+        if (worker is null) return;
+
+        db.Workers.Remove(worker);
+        await db.SaveChangesAsync();
+
+        await LoadData();
+        await LoadMonitor();
+
+        ShowMsg("🗑️ Lucrător șters din baza de date.", "alert-success");
+        StateHasChanged();
+    }
+
+    // ===================== PIN =====================
+    private string GetPin(int workerId)
+        => pinInputs.TryGetValue(workerId, out var p) ? p : "";
+
+    private void SetPin(int workerId, string value)
+        => pinInputs[workerId] = value;
+
+    private async Task SetPinForWorker(int workerId)
+    {
+        pinMsg = "";
+
+        if (!pinInputs.TryGetValue(workerId, out var pin))
+        {
+            pinMsg = "Introdu PIN.";
+            pinMsgCss = "alert-danger";
+            return;
+        }
+
+        pin = (pin ?? "").Trim();
+        if (pin.Length != 4 || !pin.All(char.IsDigit))
+        {
+            pinMsg = "PIN trebuie să fie exact 4 cifre.";
+            pinMsgCss = "alert-danger";
+            return;
+        }
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var worker = await db.Workers.FirstOrDefaultAsync(w => w.Id == workerId);
+        if (worker is null)
+        {
+            pinMsg = "Worker nu există.";
+            pinMsgCss = "alert-danger";
+            return;
+        }
+
+        worker.PinHash = HashPin(pin);
+        await db.SaveChangesAsync();
+
+        pinMsg = $"✅ PIN setat pentru {worker.FirstName} {worker.LastName}.";
+        pinMsgCss = "alert-success";
+
+        pinInputs[workerId] = "";
+        await LoadData();
+        StateHasChanged();
+    }
+
+    // ===================== LOGOUT =====================
+    private async Task Logout()
+    {
+        StopMonitorTimer();
+        await Session.DeleteAsync("is_admin");
+        Nav.NavigateTo("/admin-login", true);
+    }
+
+    private void ShowMsg(string text, string css)
+    {
+        msg = text;
+        msgCss = css;
+    }
+
+    // ===================== MONITOR =====================
+    private async Task LoadMonitor()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        var activeWorkers = await db.Workers.Where(w => w.IsActive).OrderBy(w => w.Id).ToListAsync();
+        var list = new List<MonitorRow>();
+
+        foreach (var w in activeWorkers)
+        {
+            var open = await db.WorkSessions
+                .Where(s => s.WorkerId == w.Id && s.EndedAt == null)
+                .OrderByDescending(s => s.StartedAt)
+                .FirstOrDefaultAsync();
+
+            var totalMoney = await db.WorkSessions
+                .Where(s => s.WorkerId == w.Id && s.EndedAt != null)
+                .SumAsync(s => (decimal?)s.MoneyEarned) ?? 0m;
+
+            var row = new MonitorRow
+            {
+                Name = w.LastName + " " + w.FirstName,
+                IsActiveNow = open != null,
+                TotalMoney = Math.Round(totalMoney, 2),
+                StartText = open != null ? open.StartedAt.ToLocalTime().ToString("HH:mm:ss") : "-",
+                Elapsed = open != null ? (DateTimeOffset.UtcNow - open.StartedAt).ToString(@"hh\:mm\:ss") : "-"
+            };
+
+            list.Add(row);
+        }
+
+        monitor = list;
+    }
+
+    private void StartMonitorTimer()
+    {
+        if (monitorTimer != null) return;
+
+        monitorCts = new CancellationTokenSource();
+        monitorTimer = new PeriodicTimer(TimeSpan.FromSeconds(5));
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                while (await monitorTimer.WaitForNextTickAsync(monitorCts.Token))
+                {
+                    await InvokeAsync(async () =>
+                    {
+                        await LoadMonitor();
+                        StateHasChanged();
+                    });
+                }
+            }
+            catch { }
+        });
+    }
+
+    private void StopMonitorTimer()
+    {
+        try
+        {
+            monitorCts?.Cancel();
+            monitorCts = null;
+            monitorTimer = null;
+        }
+        catch { }
+    }
+
+    public void Dispose()
+    {
+        _objRef?.Dispose();
+        StopMonitorTimer();
+    }
+}

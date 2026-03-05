@@ -1,0 +1,189 @@
+@using Microsoft.EntityFrameworkCore
+@using BlazorApp1.Data
+@implements IDisposable
+
+@inject IDbContextFactory<AppDbContext> DbFactory
+
+<div class="notif-inline">
+    <button class="notif-button" @onclick="Toggle" type="button">
+        <i class="bi bi-bell"></i>
+        @if (pendingCount > 0)
+        {
+            <span class="notif-count">@pendingCount</span>
+        }
+    </button>
+
+    @if (open)
+    {
+        <div class="notif-panel-inline">
+            <div class="notif-header">
+                Cereri concediu
+                <button class="notif-close" @onclick="Close" type="button">✕</button>
+            </div>
+
+            <div class="notif-list">
+                @if (pendingRequests.Count == 0)
+                {
+                    <div class="notif-empty">Nu sunt cereri noi.</div>
+                }
+                else
+                {
+                    @foreach (var r in pendingRequests)
+                    {
+                        <div class="notif-card">
+                            <div class="notif-title">@r.WorkerName</div>
+
+                            <div class="notif-text">
+                                @r.FromDate.ToString("dd.MM.yyyy") - @r.ToDate.ToString("dd.MM.yyyy")
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(r.Reason))
+                            {
+                                <div class="notif-text">@r.Reason</div>
+                            }
+
+                            <div class="notif-date">@r.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</div>
+
+                            <div class="notif-actions">
+                                <button class="btn btn-sm btn-success"
+                                        disabled="@busy"
+                                        @onclick="() => ApproveAsync(r.Id)">
+                                    Acceptă
+                                </button>
+
+                                <button class="btn btn-sm btn-danger"
+                                        disabled="@busy"
+                                        @onclick="() => RejectAsync(r.Id)">
+                                    Respinge
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private bool open;
+    private int pendingCount;
+
+    private bool busy;
+    private List<PendingLeaveVm> pendingRequests = new();
+
+    private PeriodicTimer? _timer;
+    private CancellationTokenSource? _cts;
+
+    private class PendingLeaveVm
+    {
+        public int Id { get; set; }
+        public string WorkerName { get; set; } = "";
+        public string? Reason { get; set; }
+        public DateTime FromDate { get; set; }
+        public DateTime ToDate { get; set; }
+        public DateTime CreatedAt { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RefreshCountAsync();
+
+        _cts = new CancellationTokenSource();
+        _timer = new PeriodicTimer(TimeSpan.FromSeconds(5));
+        _ = LoopAsync(_cts.Token);
+    }
+
+    private async Task LoopAsync(CancellationToken ct)
+    {
+        try
+        {
+            while (await _timer!.WaitForNextTickAsync(ct))
+            {
+                await RefreshCountAsync();
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    private async Task Toggle()
+    {
+        open = !open;
+        if (open) await LoadPendingAsync();
+    }
+
+    private async Task Close()
+    {
+        open = false;
+        await RefreshCountAsync();
+    }
+
+    private async Task RefreshCountAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        pendingCount = await db.LeaveRequests.CountAsync(x => x.Status == "Pending");
+    }
+
+    private async Task LoadPendingAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        pendingRequests = await (
+                from l in db.LeaveRequests
+                join w in db.Workers on l.WorkerId equals w.Id
+                where l.Status == "Pending"
+                orderby l.CreatedAt descending
+                select new PendingLeaveVm
+                {
+                    Id = l.Id,
+                    WorkerName = (w.FirstName + " " + w.LastName).Trim(),
+                    Reason = l.Reason,
+                    FromDate = l.FromDate,
+                    ToDate = l.ToDate,
+                    CreatedAt = l.CreatedAt
+                }
+            )
+            .Take(15)
+            .ToListAsync();
+
+        pendingCount = pendingRequests.Count;
+    }
+
+    private Task ApproveAsync(int requestId) => SetStatusAsync(requestId, "Approved");
+    private Task RejectAsync(int requestId) => SetStatusAsync(requestId, "Rejected");
+
+    private async Task SetStatusAsync(int requestId, string newStatus)
+    {
+        if (busy) return;
+        busy = true;
+
+        try
+        {
+            await using var db = await DbFactory.CreateDbContextAsync();
+
+            var req = await db.LeaveRequests.FirstOrDefaultAsync(x => x.Id == requestId);
+            if (req == null) return;
+
+            req.Status = newStatus;
+            await db.SaveChangesAsync();
+
+            await LoadPendingAsync();
+            await RefreshCountAsync();
+
+            await InvokeAsync(StateHasChanged);
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+    
+
+    public void Dispose()
+    {
+        _cts?.Cancel();
+        _timer?.Dispose();
+        _cts?.Dispose();
+    }
+}

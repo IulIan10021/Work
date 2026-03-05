@@ -1,0 +1,71 @@
+@page "/admin-login"
+
+@using BlazorApp1.Models
+@using Microsoft.EntityFrameworkCore
+@inject NavigationManager Nav
+@inject Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage.ProtectedSessionStorage Session
+@inject IDbContextFactory<BlazorApp1.Data.AppDbContext> DbFactory
+
+<h3>Admin Login</h3>
+
+<div style="max-width:320px; margin-top:20px;">
+    <input class="form-control mb-2" placeholder="Username" @bind="username" />
+    <input class="form-control mb-2" type="password" placeholder="Password" @bind="password" />
+    <button class="btn btn-primary w-100" @onclick="Login">Login</button>
+
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+        <div class="alert @messageCss mt-3">@message</div>
+    }
+</div>
+
+@code {
+    private string username = "";
+    private string password = "";
+    private string message = "";
+    private string messageCss = "alert-info";
+
+    private async Task Login()
+    {
+        message = "";
+
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+        {
+            ShowMsg("Completează username și password.", "alert-danger");
+            return;
+        }
+
+        var u = username.Trim();
+        var p = password.Trim();
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        var admin = await db.Admins.FirstOrDefaultAsync(a => a.Username == u);
+        if (admin is null)
+        {
+            ShowMsg("❌ Admin inexistent. Creează admin în Swagger: /api/admins/create", "alert-danger");
+            return;
+        }
+
+        if (!BCrypt.Net.BCrypt.Verify(p, admin.PasswordHash))
+        {
+            ShowMsg("❌ Parolă greșită.", "alert-danger");
+            return;
+        }
+
+        await Session.SetAsync("is_admin", true);
+        await Task.Delay(50);
+        if (admin == null)
+        {
+            Nav.NavigateTo("swagger/index.html", true);
+        }
+        
+        Nav.NavigateTo("/admin", true);
+    }
+
+    private void ShowMsg(string text, string css)
+    {
+        message = text;
+        messageCss = css;
+    }
+}
