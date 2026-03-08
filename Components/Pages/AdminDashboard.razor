@@ -1,12 +1,12 @@
 @page "/admin"
 @using BlazorApp1.Models
 @using Microsoft.EntityFrameworkCore
-@using BlazorApp1.Components
 @implements IDisposable
 @inject IJSRuntime JS
 @inject NavigationManager Nav
 @inject Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage.ProtectedSessionStorage Session
 @inject IDbContextFactory<BlazorApp1.Data.AppDbContext> DbFactory
+@layout BlazorApp1.Components.Pages.Layouts.AdminLayout
 
 <h3>Admin Dashboard</h3>
 
@@ -26,16 +26,17 @@ else
     {
         <div class="alert @pinMsgCss mt-2">@pinMsg</div>
     }
-    <NotificationBell />
-    
-    
+
+    <NotificationBell/>
+
+
     <h4>Adaugă lucrător</h4>
     <div style="max-width:420px;">
-        <input class="form-control mb-2" placeholder="Prenume" @bind="newFirstName" />
-        <input class="form-control mb-2" placeholder="Nume" @bind="newLastName" />
-        <input class="form-control mb-2" placeholder="IDNP" @bind="newIdnp" />
-        <input class="form-control mb-2" placeholder="Tarif/oră (ex: 50 sau 50.5)" @bind="newHourlyRate" />
-        <input class="form-control mb-2" placeholder="PIN (4 cifre)" @bind="newPin" />
+        <input class="form-control mb-2" placeholder="Prenume" @bind="newFirstName"/>
+        <input class="form-control mb-2" placeholder="Nume" @bind="newLastName"/>
+        <input class="form-control mb-2" placeholder="IDNP" @bind="newIdnp"/>
+        <input class="form-control mb-2" placeholder="Tarif/oră (ex: 50 sau 50.5)" @bind="newHourlyRate"/>
+        <input class="form-control mb-2" placeholder="PIN (4 cifre)" @bind="newPin"/>
 
         <button class="btn btn-primary w-100" @onclick="AddWorker">Adaugă</button>
 
@@ -44,23 +45,29 @@ else
             <div class="alert @msgCss mt-3">@msg</div>
         }
     </div>
-    
-    <hr />
+
+    <hr/>
 
     <h4>Lucrători (@(workers?.Count ?? 0))</h4>
 
-    @if (workers is null)
+    <button class="btn btn-primary mb-2" @onclick="ToggleWorkers">
+        @(showWorkers ? "Ascunde lista lucrători" : "Arată lista lucrători")
+    </button>
+
+    @if (showWorkers)
     {
-        <p>Se încarcă...</p>
-    }
-    else if (workers.Count == 0)
-    {
-        <p>Nu există lucrători.</p>
-    }
-    else
-    {
-        <table class="table">
-            <thead>
+        if (workers is null)
+        {
+            <p>Se încarcă...</p>
+        }
+        else if (workers.Count == 0)
+        {
+            <p>Nu există lucrători.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
                 <tr>
                     <th>Id</th>
                     <th>Prenume</th>
@@ -73,8 +80,9 @@ else
                     <th>PIN</th>
                     <th>Acțiuni</th>
                 </tr>
-            </thead>
-            <tbody>
+                </thead>
+
+                <tbody>
                 @foreach (var w in workers)
                 {
                     <tr>
@@ -85,23 +93,26 @@ else
 
                         <td style="max-width:140px;">
                             <input class="form-control"
-                                   type="number" step="0.01"
+                                   type="number"
+                                   step="0.01"
                                    value="@w.HourlyRate"
-                                   @onchange="(e) => UpdateRate(w.Id, e.Value?.ToString())" />
+                                   @onchange="(e) => UpdateRate(w.Id, e.Value?.ToString())"/>
                         </td>
 
                         <td>@GetTotalHours(w.Id)</td>
                         <td>@GetTotalMoney(w.Id)</td>
 
                         <td>
-                            <input type="checkbox" checked="@w.IsActive" @onchange="() => ToggleActive(w.Id)" />
+                            <input type="checkbox"
+                                   checked="@w.IsActive"
+                                   @onchange="() => ToggleActive(w.Id)"/>
                         </td>
 
                         <td style="max-width:220px;">
                             <input class="form-control form-control-sm"
                                    placeholder="PIN (4 cifre)"
                                    value="@GetPin(w.Id)"
-                                   @oninput="@( (ChangeEventArgs e) => SetPin(w.Id, e.Value?.ToString() ?? "") )" />
+                                   @oninput="@((ChangeEventArgs e) => SetPin(w.Id, e.Value?.ToString() ?? ""))"/>
 
                             <button class="btn btn-primary btn-sm mt-1"
                                     @onclick="() => SetPinForWorker(w.Id)">
@@ -110,37 +121,48 @@ else
                         </td>
 
                         <td>
-                            <button class="btn btn-danger btn-sm" @onclick="() => DeleteWorker(w.Id)">
+                            <button class="btn btn-danger btn-sm"
+                                    @onclick="() => DeleteWorker(w.Id)">
                                 Șterge
                             </button>
                         </td>
                     </tr>
                 }
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        }
     }
 
-    <hr />
+    <hr/>
 
     <h4>Planificare (Calendar)</h4>
 
     <div class="row g-2 align-items-end" style="max-width:900px;">
         <div class="col-6">
             <label class="form-label">Lucrător</label>
-            <select class="form-select" value="@planWorkerId" @onchange="OnPlanWorkerChanged">
+
+            <select class="form-select"
+                    value="@planWorkerId"
+                    @onchange="OnPlanWorkerChanged">
+
                 <option value="0">-- alege lucrător --</option>
+
                 @foreach (var w in workers ?? new())
                 {
-                    <option value="@w.Id">@w.LastName @w.FirstName (ID: @w.Id)</option>
+                    <option value="@w.Id">
+                        @w.LastName @w.FirstName (ID: @w.Id)
+                    </option>
                 }
             </select>
         </div>
 
         <div class="col-3">
             <label class="form-label">Luna</label>
-            <input class="form-control" type="month"
+
+            <input class="form-control"
+                   type="month"
                    value="@planMonth"
-                   @onchange="OnPlanMonthChanged" />
+                   @onchange="OnPlanMonthChanged"/>
         </div>
 
         <div class="col-3">
@@ -159,18 +181,25 @@ else
 
     <div class="mt-3" id="workplanCalendarHost" style="max-width:900px;"></div>
 
-    <hr />
+    <hr/>
 
     <h4>Monitor lucrători (LIVE)</h4>
 
-    @if (monitor is null)
+    <button class="btn btn-primary mb-2" @onclick="ToggleMonitor">
+        @(showMonitor ? "Ascunde monitor" : "Arată monitor")
+    </button>
+
+    @if (showMonitor)
     {
-        <p>Se încarcă monitorul...</p>
-    }
-    else
-    {
-        <table class="table table-bordered">
-            <thead>
+        if (monitor is null)
+        {
+            <p>Se încarcă monitorul...</p>
+        }
+        else
+        {
+            <table class="table table-bordered">
+
+                <thead>
                 <tr>
                     <th>Lucrător</th>
                     <th>Status</th>
@@ -178,12 +207,14 @@ else
                     <th>Cronometru</th>
                     <th>Total bani</th>
                 </tr>
-            </thead>
-            <tbody>
+                </thead>
+
+                <tbody>
                 @foreach (var m in monitor)
                 {
                     <tr>
                         <td>@m.Name</td>
+
                         <td>
                             @if (m.IsActiveNow)
                             {
@@ -194,7 +225,9 @@ else
                                 <span class="text-danger">🔴 Oprit</span>
                             }
                         </td>
+
                         <td>@m.StartText</td>
+
                         <td>
                             @if (m.IsActiveNow)
                             {
@@ -205,15 +238,29 @@ else
                                 <span>-</span>
                             }
                         </td>
-                        <td><b>@m.TotalMoney.ToString("0.00") lei</b></td>
+
+                        <td>
+                            <b>@m.TotalMoney.ToString("0.00") lei</b>
+                        </td>
                     </tr>
                 }
-            </tbody>
-        </table>
+                </tbody>
+
+            </table>
+
+        }
     }
 }
 
 @code {
+
+    private bool showWorkers = false;
+
+    private void ToggleWorkers()
+    {
+        showWorkers = !showWorkers;
+    }
+
     private bool checkedAuth = false;
     private bool isAdmin = false;
 
@@ -551,7 +598,13 @@ else
         await LoadMonitor();
         StateHasChanged();
     }
+    //ascundere monitor lucratori
+    private bool showMonitor = false;
 
+    private void ToggleMonitor()
+    {
+        showMonitor = !showMonitor;
+    }
     private async Task DeleteWorker(int workerId)
     {
         await using var db = await DbFactory.CreateDbContextAsync();
@@ -682,7 +735,9 @@ else
                     });
                 }
             }
-            catch { }
+            catch
+            {
+            }
         });
     }
 
@@ -694,7 +749,9 @@ else
             monitorCts = null;
             monitorTimer = null;
         }
-        catch { }
+        catch
+        {
+        }
     }
 
     public void Dispose()
@@ -702,4 +759,8 @@ else
         _objRef?.Dispose();
         StopMonitorTimer();
     }
+
 }
+
+
+

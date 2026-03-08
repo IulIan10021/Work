@@ -16,9 +16,8 @@ public class WorkerCrudExtraController : ControllerBase
         _db = db;
     }
 
-    // =========================
+    
     // PUT - Update worker
-    // =========================
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdateWorker(int id, [FromBody] Worker updated)
     {
@@ -37,9 +36,8 @@ public class WorkerCrudExtraController : ControllerBase
         return Ok(worker);
     }
 
-    // =========================
+  
     // DELETE - Delete worker
-    // =========================
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteWorker(int id)
     {

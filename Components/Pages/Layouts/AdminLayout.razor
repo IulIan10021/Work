@@ -1,0 +1,36 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Nav
+
+<div style="display:flex;height:100%">
+
+    <div style="width:260px;background-image: linear-gradient(180deg, #052767 0%, #3b0050 100%);">
+
+        <img src="lib/logo.png" alt="Workhour & Payment" style="height:100px;width:auto;margin-bottom:20px;">
+
+        <h4 class="mb-4" style="color: white">Admin Dashboard</h4>
+
+        
+
+        <div class="nav-item mb-3">
+            <NavLink href="/admin/monitor" class="nav-link text-white">
+                Monitor lucrători (LIVE)
+            </NavLink>
+        </div>
+
+        <div class="nav-item mb-3">
+            <NavLink href="/admin/workers" class="nav-link text-white">
+                Lista lucrători
+            </NavLink>
+        </div>
+
+        <hr style="border-color:white">
+
+        
+
+    </div>
+
+    <div style="flex:1;padding:40px">
+        @Body
+    </div>
+
+</div>

@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "3Pbbqz9gC462KXFdxXrehcPvqCVZ/ETTikhUB+vuYps=",
+  "Hash": "QXVe8m0DJG4xSud5M4zkByE6wJaVd+wmIt14OBh0icI=",
   "Source": "BlazorApp1",
   "BasePath": "_content/BlazorApp1",
   "Mode": "Default",
@@ -584,12 +584,12 @@
       "OriginalItemSpec": "/Users/mac/Documents/Workhour & payment /BlazorApp1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map"
     },
     {
-      "Identity": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-nvaph3819e.gz",
+      "Identity": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-b4vxesofu8.gz",
       "SourceId": "BlazorApp1",
       "SourceType": "Discovered",
       "ContentRoot": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/",
       "BasePath": "_content/BlazorApp1",
-      "RelativePath": "notifications#[.{fingerprint=nvaph3819e}]?.css.gz",
+      "RelativePath": "notifications#[.{fingerprint=b4vxesofu8}]?.css.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -598,8 +598,8 @@
       "RelatedAsset": "/Users/mac/Documents/Workhour & payment /BlazorApp1/wwwroot/notifications.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "o9d2c03ngm",
-      "Integrity": "VNQ9dBkUnKecz0pTyd9asqNr+sqS6WnoYZbEW0qCAOE=",
+      "Fingerprint": "fzti27vvix",
+      "Integrity": "S9ZNFo4xXCNxPuYRbxHfQW7JaHi+m+5kDzyI+Q2qRXQ=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "/Users/mac/Documents/Workhour & payment /BlazorApp1/wwwroot/notifications.css"
@@ -773,12 +773,12 @@
       "OriginalItemSpec": "/Users/mac/Documents/Workhour & payment /BlazorApp1/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map"
     },
     {
-      "Identity": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-7dry4bs18p.gz",
+      "Identity": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-b14p4leu69.gz",
       "SourceId": "BlazorApp1",
       "SourceType": "Computed",
       "ContentRoot": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/",
       "BasePath": "_content/BlazorApp1",
-      "RelativePath": "BlazorApp1#[.{fingerprint=7dry4bs18p}]!.bundle.scp.css.gz",
+      "RelativePath": "BlazorApp1#[.{fingerprint=b14p4leu69}]!.bundle.scp.css.gz",
       "AssetKind": "All",
       "AssetMode": "Reference",
       "AssetRole": "Alternative",
@@ -787,8 +787,8 @@
       "RelatedAsset": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/scopedcss/projectbundle/BlazorApp1.bundle.scp.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "b3yfgx3pba",
-      "Integrity": "qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=",
+      "Fingerprint": "v5xwdoic35",
+      "Integrity": "HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/scopedcss/projectbundle/BlazorApp1.bundle.scp.css"
@@ -1004,12 +1004,12 @@
       "OriginalItemSpec": "/Users/mac/Documents/Workhour & payment /BlazorApp1/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css"
     },
     {
-      "Identity": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-7dry4bs18p.gz",
+      "Identity": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-b14p4leu69.gz",
       "SourceId": "BlazorApp1",
       "SourceType": "Computed",
       "ContentRoot": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/",
       "BasePath": "_content/BlazorApp1",
-      "RelativePath": "BlazorApp1#[.{fingerprint=7dry4bs18p}]?.styles.css.gz",
+      "RelativePath": "BlazorApp1#[.{fingerprint=b14p4leu69}]?.styles.css.gz",
       "AssetKind": "All",
       "AssetMode": "CurrentProject",
       "AssetRole": "Alternative",
@@ -1018,8 +1018,8 @@
       "RelatedAsset": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/scopedcss/bundle/BlazorApp1.styles.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "b3yfgx3pba",
-      "Integrity": "qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=",
+      "Fingerprint": "v5xwdoic35",
+      "Integrity": "HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/scopedcss/bundle/BlazorApp1.styles.css"
@@ -1060,8 +1060,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "ScopedCss",
       "AssetTraitValue": "ApplicationBundle",
-      "Fingerprint": "7dry4bs18p",
-      "Integrity": "C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=",
+      "Fingerprint": "b14p4leu69",
+      "Integrity": "UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/scopedcss/bundle/BlazorApp1.styles.css"
@@ -1081,8 +1081,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "ScopedCss",
       "AssetTraitValue": "ProjectBundle",
-      "Fingerprint": "7dry4bs18p",
-      "Integrity": "C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=",
+      "Fingerprint": "b14p4leu69",
+      "Integrity": "UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/scopedcss/projectbundle/BlazorApp1.bundle.scp.css"
@@ -2068,8 +2068,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "nvaph3819e",
-      "Integrity": "rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU=",
+      "Fingerprint": "b4vxesofu8",
+      "Integrity": "NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/notifications.css"
@@ -2396,8 +2396,8 @@
       ]
     },
     {
-      "Route": "BlazorApp1.7dry4bs18p.bundle.scp.css",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-7dry4bs18p.gz",
+      "Route": "BlazorApp1.b14p4leu69.bundle.scp.css",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-b14p4leu69.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
@@ -2416,11 +2416,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=\""
+          "Value": "\"HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2440,13 +2440,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=\""
+          "Value": "W/\"UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "7dry4bs18p"
+          "Value": "b14p4leu69"
         },
         {
           "Name": "label",
@@ -2454,12 +2454,12 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8="
+          "Value": "sha256-UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU="
         }
       ]
     },
     {
-      "Route": "BlazorApp1.7dry4bs18p.bundle.scp.css",
+      "Route": "BlazorApp1.b14p4leu69.bundle.scp.css",
       "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/scopedcss/projectbundle/BlazorApp1.bundle.scp.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2477,11 +2477,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=\""
+          "Value": "\"UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2491,7 +2491,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "7dry4bs18p"
+          "Value": "b14p4leu69"
         },
         {
           "Name": "label",
@@ -2499,13 +2499,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8="
+          "Value": "sha256-UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU="
         }
       ]
     },
     {
-      "Route": "BlazorApp1.7dry4bs18p.bundle.scp.css.gz",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-7dry4bs18p.gz",
+      "Route": "BlazorApp1.b14p4leu69.bundle.scp.css.gz",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-b14p4leu69.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2522,11 +2522,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=\""
+          "Value": "\"HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2544,7 +2544,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "7dry4bs18p"
+          "Value": "b14p4leu69"
         },
         {
           "Name": "label",
@@ -2552,13 +2552,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE="
+          "Value": "sha256-HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ="
         }
       ]
     },
     {
-      "Route": "BlazorApp1.7dry4bs18p.styles.css",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-7dry4bs18p.gz",
+      "Route": "BlazorApp1.b14p4leu69.styles.css",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-b14p4leu69.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
@@ -2577,11 +2577,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=\""
+          "Value": "\"HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2601,13 +2601,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=\""
+          "Value": "W/\"UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "7dry4bs18p"
+          "Value": "b14p4leu69"
         },
         {
           "Name": "label",
@@ -2615,12 +2615,12 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8="
+          "Value": "sha256-UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU="
         }
       ]
     },
     {
-      "Route": "BlazorApp1.7dry4bs18p.styles.css",
+      "Route": "BlazorApp1.b14p4leu69.styles.css",
       "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/scopedcss/bundle/BlazorApp1.styles.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2638,11 +2638,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=\""
+          "Value": "\"UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2652,7 +2652,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "7dry4bs18p"
+          "Value": "b14p4leu69"
         },
         {
           "Name": "label",
@@ -2660,13 +2660,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8="
+          "Value": "sha256-UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU="
         }
       ]
     },
     {
-      "Route": "BlazorApp1.7dry4bs18p.styles.css.gz",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-7dry4bs18p.gz",
+      "Route": "BlazorApp1.b14p4leu69.styles.css.gz",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-b14p4leu69.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2683,11 +2683,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=\""
+          "Value": "\"HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2705,7 +2705,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "7dry4bs18p"
+          "Value": "b14p4leu69"
         },
         {
           "Name": "label",
@@ -2713,13 +2713,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE="
+          "Value": "sha256-HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ="
         }
       ]
     },
     {
       "Route": "BlazorApp1.bundle.scp.css",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-7dry4bs18p.gz",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-b14p4leu69.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
@@ -2738,11 +2738,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=\""
+          "Value": "\"HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2762,13 +2762,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=\""
+          "Value": "W/\"UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8="
+          "Value": "sha256-UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU="
         }
       ]
     },
@@ -2791,11 +2791,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=\""
+          "Value": "\"UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2805,13 +2805,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8="
+          "Value": "sha256-UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU="
         }
       ]
     },
     {
       "Route": "BlazorApp1.bundle.scp.css.gz",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-7dry4bs18p.gz",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/uxxncn5hnr-b14p4leu69.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2828,11 +2828,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=\""
+          "Value": "\"HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2850,13 +2850,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE="
+          "Value": "sha256-HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ="
         }
       ]
     },
     {
       "Route": "BlazorApp1.styles.css",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-7dry4bs18p.gz",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-b14p4leu69.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
@@ -2875,11 +2875,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=\""
+          "Value": "\"HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2899,13 +2899,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=\""
+          "Value": "W/\"UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8="
+          "Value": "sha256-UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU="
         }
       ]
     },
@@ -2928,11 +2928,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8=\""
+          "Value": "\"UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2942,13 +2942,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-C08kZuGJugkXR6okLcgJSHWF5Ffq2u5uCEoIX7NkRs8="
+          "Value": "sha256-UcePWr6myvn14qWM9fh9eD1gDim76qIMWJuQX1HiYZU="
         }
       ]
     },
     {
       "Route": "BlazorApp1.styles.css.gz",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-7dry4bs18p.gz",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/ysu4imbah3-b14p4leu69.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -2965,11 +2965,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE=\""
+          "Value": "\"HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 25 Feb 2026 21:16:02 GMT"
+          "Value": "Sun, 08 Mar 2026 20:20:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -2987,7 +2987,7 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-qQGH/5mSIV6T75uap36T5+25dp7ZzzsbivP9t2HNhgE="
+          "Value": "sha256-HePqyv2mUcDgC533HyHY4XBRZYef8LQwTLGainFP2jQ="
         }
       ]
     },
@@ -16186,13 +16186,13 @@
       ]
     },
     {
-      "Route": "notifications.css",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-nvaph3819e.gz",
+      "Route": "notifications.b4vxesofu8.css",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-b4vxesofu8.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.001644736842"
+          "Quality": "0.001658374793"
         }
       ],
       "ResponseHeaders": [
@@ -16202,19 +16202,19 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "607"
+          "Value": "602"
         },
         {
           "Name": "ETag",
-          "Value": "\"VNQ9dBkUnKecz0pTyd9asqNr+sqS6WnoYZbEW0qCAOE=\""
+          "Value": "\"S9ZNFo4xXCNxPuYRbxHfQW7JaHi+m+5kDzyI+Q2qRXQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 01 Mar 2026 15:46:33 GMT"
+          "Value": "Sun, 08 Mar 2026 21:07:03 GMT"
         },
         {
           "Name": "Cache-Control",
-          "Value": "no-cache"
+          "Value": "max-age=31536000, immutable"
         },
         {
           "Name": "Content-Encoding",
@@ -16230,18 +16230,26 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU=\""
+          "Value": "W/\"NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls=\""
         }
       ],
       "EndpointProperties": [
         {
+          "Name": "fingerprint",
+          "Value": "b4vxesofu8"
+        },
+        {
+          "Name": "label",
+          "Value": "notifications.css"
+        },
+        {
           "Name": "integrity",
-          "Value": "sha256-rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU="
+          "Value": "sha256-NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls="
         }
       ]
     },
     {
-      "Route": "notifications.css",
+      "Route": "notifications.b4vxesofu8.css",
       "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/wwwroot/notifications.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -16251,7 +16259,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1598"
+          "Value": "1585"
         },
         {
           "Name": "Content-Type",
@@ -16259,121 +16267,21 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU=\""
+          "Value": "\"NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 01 Mar 2026 15:46:33 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU="
-        }
-      ]
-    },
-    {
-      "Route": "notifications.css.gz",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-nvaph3819e.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "607"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"VNQ9dBkUnKecz0pTyd9asqNr+sqS6WnoYZbEW0qCAOE=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Sun, 01 Mar 2026 15:46:33 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-VNQ9dBkUnKecz0pTyd9asqNr+sqS6WnoYZbEW0qCAOE="
-        }
-      ]
-    },
-    {
-      "Route": "notifications.nvaph3819e.css",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-nvaph3819e.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.001644736842"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "607"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"VNQ9dBkUnKecz0pTyd9asqNr+sqS6WnoYZbEW0qCAOE=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Sun, 01 Mar 2026 15:46:33 GMT"
+          "Value": "Sun, 08 Mar 2026 21:07:03 GMT"
         },
         {
           "Name": "Cache-Control",
           "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "nvaph3819e"
+          "Value": "b4vxesofu8"
         },
         {
           "Name": "label",
@@ -16381,13 +16289,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU="
+          "Value": "sha256-NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls="
         }
       ]
     },
     {
-      "Route": "notifications.nvaph3819e.css",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/wwwroot/notifications.css",
+      "Route": "notifications.b4vxesofu8.css.gz",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-b4vxesofu8.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -16396,7 +16304,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1598"
+          "Value": "602"
         },
         {
           "Name": "Content-Type",
@@ -16404,56 +16312,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU=\""
+          "Value": "\"S9ZNFo4xXCNxPuYRbxHfQW7JaHi+m+5kDzyI+Q2qRXQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 01 Mar 2026 15:46:33 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "nvaph3819e"
-        },
-        {
-          "Name": "label",
-          "Value": "notifications.css"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-rZ/Cc2+DZhqDHJdkaoMWKq7luvJFirLrVr2Qint7fdU="
-        }
-      ]
-    },
-    {
-      "Route": "notifications.nvaph3819e.css.gz",
-      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-nvaph3819e.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "607"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"VNQ9dBkUnKecz0pTyd9asqNr+sqS6WnoYZbEW0qCAOE=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Sun, 01 Mar 2026 15:46:33 GMT"
+          "Value": "Sun, 08 Mar 2026 21:07:03 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -16471,7 +16334,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "nvaph3819e"
+          "Value": "b4vxesofu8"
         },
         {
           "Name": "label",
@@ -16479,7 +16342,144 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-VNQ9dBkUnKecz0pTyd9asqNr+sqS6WnoYZbEW0qCAOE="
+          "Value": "sha256-S9ZNFo4xXCNxPuYRbxHfQW7JaHi+m+5kDzyI+Q2qRXQ="
+        }
+      ]
+    },
+    {
+      "Route": "notifications.css",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-b4vxesofu8.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001658374793"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "602"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"S9ZNFo4xXCNxPuYRbxHfQW7JaHi+m+5kDzyI+Q2qRXQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 08 Mar 2026 21:07:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls="
+        }
+      ]
+    },
+    {
+      "Route": "notifications.css",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/wwwroot/notifications.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1585"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 08 Mar 2026 21:07:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-NebZ2BLJ2lesRANQib5R1UNRDOPhnsA5xk2/nD425Ls="
+        }
+      ]
+    },
+    {
+      "Route": "notifications.css.gz",
+      "AssetFile": "/Users/mac/Documents/Workhour & payment /BlazorApp1/obj/Debug/net9.0/compressed/rbcsn83aec-b4vxesofu8.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "602"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"S9ZNFo4xXCNxPuYRbxHfQW7JaHi+m+5kDzyI+Q2qRXQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 08 Mar 2026 21:07:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-S9ZNFo4xXCNxPuYRbxHfQW7JaHi+m+5kDzyI+Q2qRXQ="
         }
       ]
     },

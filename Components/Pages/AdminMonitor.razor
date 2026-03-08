@@ -1,0 +1,97 @@
+@page "/admin/monitor"
+@layout BlazorApp1.Components.Pages.Layouts.AdminLayout
+@using Microsoft.EntityFrameworkCore
+@inject BlazorApp1.Data.AppDbContext Db
+@inject NavigationManager Nav
+@page "/AdminDashboard"
+<h3>Monitor lucrători (LIVE)</h3>
+
+
+
+<NavLink class="btn btn-outline-dark mb-3" href="/admin">
+    ← Dashboard
+</NavLink>
+
+<table class="table table-bordered">
+
+    <thead>
+    <tr>
+        <th>Worker</th>
+        <th>Start</th>
+        <th>Durată</th>
+        <th>Tarif</th>
+        <th>Câștig curent</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    @foreach (var s in sessions)
+    {
+        <tr>
+            <td>@s.Worker.FirstName @s.Worker.LastName</td>
+
+            <td>@s.StartedAt.LocalDateTime.ToString("HH:mm:ss")</td>
+
+            <td>@GetDuration(s.StartedAt)</td>
+
+            <td>@s.Worker.HourlyRate</td>
+
+            <td>@GetMoney(s)</td>
+
+            <td style="color:green">Online</td>
+
+        </tr>
+    }
+
+    </tbody>
+</table>
+
+@code {
+
+    List<BlazorApp1.Models.WorkSession> sessions = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSessions();
+        _ = RefreshLoop();
+    }
+
+    async Task LoadSessions()
+    {
+        sessions = await Db.WorkSessions
+            .Where(x => x.EndedAt == null)
+            .Include(x => x.Worker)
+            .ToListAsync();
+    }
+
+    string GetDuration(DateTimeOffset start)
+    {
+        var diff = DateTimeOffset.Now - start;
+
+        return $"{(int)diff.TotalHours}h {diff.Minutes}m {diff.Seconds}s";
+    }
+
+    decimal GetMoney(BlazorApp1.Models.WorkSession s)
+    {
+        var hours = (decimal)(DateTimeOffset.Now - s.StartedAt).TotalHours;
+
+        return Math.Round(hours * s.Worker.HourlyRate, 2);
+    }
+
+    async Task RefreshLoop()
+    {
+        while(true)
+        {
+            await Task.Delay(5000);
+
+            await InvokeAsync(async () =>
+            {
+                await LoadSessions();
+                StateHasChanged();
+            });
+        }
+    }
+
+}

@@ -1,67 +1,67 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using BlazorApp1.Data;
-using BlazorApp1.Models;
+using Microsoft.EntityFrameworkCore; 
+using BlazorApp1.Data; 
+using BlazorApp1.Models; 
 
 namespace BlazorApp1.Controllers;
 
-[ApiController]
-[Route("api/admins")]
-public class AdminsController : ControllerBase
+[ApiController] // controller API
+[Route("api/admins")] 
+public class AdminsController : ControllerBase // controller administratori
 {
-    private readonly AppDbContext _db;
+    private readonly AppDbContext _db; // baza date
 
-    public AdminsController(AppDbContext db)
+    public AdminsController(AppDbContext db) // constructor controller
     {
-        _db = db;
+        _db = db; // initializare context
     }
 
-    public record CreateAdminDto(string Username, string Password);
-    public record ResetPasswordDto(string Username, string NewPassword);
+    public record CreateAdminDto(string Username, string Password); // date creare admin
+    public record ResetPasswordDto(string Username, string NewPassword); // date reset parola
 
     // POST: /api/admins/create
-    [HttpPost("create")]
-    public async Task<IActionResult> Create([FromBody] CreateAdminDto dto)
+    [HttpPost("create")] // endpoint creare admin
+    public async Task<IActionResult> Create([FromBody] CreateAdminDto dto) 
     {
-        var username = (dto.Username ?? "").Trim();
-        var password = (dto.Password ?? "").Trim();
+        var username = (dto.Username ?? "").Trim(); // curatare username
+        var password = (dto.Password ?? "").Trim(); // curatare parola
 
-        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
-            return BadRequest("Username și Password sunt obligatorii.");
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password)) // verificare date goale
+            return BadRequest("Username și Password sunt obligatorii."); 
 
-        var exists = await _db.Admins.AnyAsync(a => a.Username == username);
+        var exists = await _db.Admins.AnyAsync(a => a.Username == username); // verificare admin
         if (exists)
-            return Conflict("Admin cu acest username deja există.");
+            return Conflict("Admin cu acest username deja există."); 
 
         var admin = new Admin
         {
-            Username = username,
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword(password)
+            Username = username, // setare nume
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(password) 
         };
 
-        _db.Admins.Add(admin);
-        await _db.SaveChangesAsync();
+        _db.Admins.Add(admin); // adaugare ad salvare db
+        await _db.SaveChangesAsync(); 
 
-        return Ok(new { message = "Admin creat.", admin.Id, admin.Username });
+        return Ok(new { message = "Admin creat.", admin.Id, admin.Username }); 
     }
 
     // POST: /api/admins/reset-password
-    [HttpPost("reset-password")]
-    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
+    [HttpPost("reset-password")] 
+    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto) 
     {
-        var username = (dto.Username ?? "").Trim();
-        var newPassword = (dto.NewPassword ?? "").Trim();
+        var username = (dto.Username ?? "").Trim(); 
+        var newPassword = (dto.NewPassword ?? "").Trim(); 
 
-        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(newPassword))
-            return BadRequest("Username și NewPassword sunt obligatorii.");
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(newPassword)) 
+            return BadRequest("Username și NewPassword sunt obligatorii."); 
 
-        var admin = await _db.Admins.FirstOrDefaultAsync(a => a.Username == username);
+        var admin = await _db.Admins.FirstOrDefaultAsync(a => a.Username == username); // cautare admin
         if (admin is null)
             return NotFound("Admin inexistent.");
 
-        admin.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword);
-        await _db.SaveChangesAsync();
+        admin.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword); // actualizare parola
+        await _db.SaveChangesAsync(); // salvare modificari
 
-        return Ok(new { message = "Parola a fost resetată.", admin.Username });
+        return Ok(new { message = "Parola a fost resetată.", admin.Username }); // confirmare reset
     }
 }

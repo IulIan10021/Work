@@ -1,0 +1,102 @@
+@page "/admin/workers"
+@layout BlazorApp1.Components.Pages.Layouts.AdminLayout
+@inject BlazorApp1.Data.AppDbContext Db
+@inject NavigationManager Nav
+
+<NavLink class="btn btn-outline-dark mb-3" href="/admin">
+    ← Dashboard
+</NavLink>
+
+<button class="btn btn-danger mb-3" @onclick="DeleteSelected">
+    Șterge selectați
+</button>
+
+<table class="table table-striped">
+
+    <thead>
+    <tr>
+        <th></th>
+        <th>ID</th>
+        <th>Nume</th>
+        <th>IDNP</th>
+        <th>Tarif/oră</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    @foreach (var worker in workers)
+    {
+        <tr>
+
+            <td>
+                <input type="checkbox"
+                       @onchange="(e)=>ToggleSelection(worker.Id,(bool)e.Value!)" />
+            </td>
+
+            <td>@worker.Id</td>
+
+            <td>@worker.FirstName @worker.LastName</td>
+
+            <td>@worker.Idnp</td>
+
+            <td>@worker.HourlyRate</td>
+
+            <td>
+                @if(worker.IsActive)
+                {
+                    <span style="color:green">Activ</span>
+                }
+                else
+                {
+                    <span style="color:red">Inactiv</span>
+                }
+            </td>
+
+        </tr>
+    }
+
+    </tbody>
+</table>
+
+@code {
+
+    List<BlazorApp1.Models.Worker> workers = new();
+
+    HashSet<int> selectedIds = new();
+
+    protected override void OnInitialized()
+    {
+        LoadWorkers();
+    }
+
+    void LoadWorkers()
+    {
+        workers = Db.Workers.ToList();
+    }
+
+    void ToggleSelection(int id, bool isChecked)
+    {
+        if (isChecked)
+            selectedIds.Add(id);
+        else
+            selectedIds.Remove(id);
+    }
+
+    void DeleteSelected()
+    {
+        var toDelete = Db.Workers
+            .Where(w => selectedIds.Contains(w.Id))
+            .ToList();
+
+        Db.Workers.RemoveRange(toDelete);
+        Db.SaveChanges();
+
+        LoadWorkers();
+        selectedIds.Clear();
+
+        StateHasChanged();
+    }
+
+}
